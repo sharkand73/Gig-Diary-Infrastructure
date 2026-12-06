@@ -48,6 +48,23 @@ resource "aws_s3_bucket_policy" "react_app" {
   depends_on = [aws_s3_bucket_public_access_block.react_app]
 }
 
+resource "aws_s3_bucket" "lambda_deploy" {
+  bucket = "gig-diary-lambda-deploy-${random_string.bucket_suffix.result}"
+}
+
+resource "aws_s3_bucket_public_access_block" "lambda_deploy" {
+  bucket = aws_s3_bucket.lambda_deploy.id
+
+  block_public_acls       = true
+  block_public_policy     = true
+  ignore_public_acls      = true
+  restrict_public_buckets = true
+}
+
+output "lambda_deploy_bucket" {
+  value = aws_s3_bucket.lambda_deploy.bucket
+}
+
 output "s3_bucket_name" {
   value = aws_s3_bucket.react_app.bucket
 }
