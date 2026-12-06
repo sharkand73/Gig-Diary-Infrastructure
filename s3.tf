@@ -47,3 +47,11 @@ resource "aws_s3_bucket_policy" "react_app" {
 
   depends_on = [aws_s3_bucket_public_access_block.react_app]
 }
+
+output "s3_bucket_name" {
+  value = aws_s3_bucket.react_app.bucket
+}
+
+output "s3_website_endpoint" {
+  value = aws_s3_bucket_website_configuration.react_app.website_endpoint
+}

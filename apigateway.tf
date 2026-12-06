@@ -1,6 +1,27 @@
 resource "aws_apigatewayv2_api" "gig_diary_api" {
   name          = "GigDiaryAPI"
   protocol_type = "HTTP"
+  cors_configuration {
+    allow_origins = [
+      "https://${aws_cloudfront_distribution.react_app.domain_name}",
+      "http://${aws_s3_bucket_website_configuration.react_app.website_endpoint}",
+    ]
+
+    allow_methods = [
+      "GET",
+      "POST",
+      "PUT",
+      "DELETE",
+      "OPTIONS"
+    ]
+
+    allow_headers = [
+      "content-type",
+      "authorization"
+    ]
+
+    max_age = 3600
+  }
 }
 
 resource "aws_apigatewayv2_integration" "lambda" {

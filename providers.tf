@@ -4,9 +4,17 @@ terraform {
   required_providers {
     aws = {
       source  = "hashicorp/aws"
-      version = "~> 5.0"
+      version = "~> 6.47"
     }
   }
+
+    backend "s3" {
+    bucket  = "gig-diary-terraform-state"
+    key     = "terraform.tfstate"
+    region  = "eu-west-1"
+    encrypt = true
+    # No dynamodb_table = fine for solo projects
+    }
 }
 
 provider "aws" {
@@ -17,3 +25,4 @@ provider "aws" {
     }
   }
 }
+
