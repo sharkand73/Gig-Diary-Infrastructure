@@ -105,22 +105,12 @@ resource "aws_iam_policy" "github_terraform_policy" {
     Statement = [
       {
         Effect = "Allow"
-        Action = [
-          "s3:GetObject", "s3:PutObject", "s3:DeleteObject", "s3:ListBucket",
-          "s3:GetBucketPolicy", "s3:PutBucketPolicy", "s3:GetBucketWebsite",
-          "s3:PutBucketWebsite", "s3:GetBucketPublicAccessBlock", "s3:PutBucketPublicAccessBlock",
-          "s3:CreateBucket", "s3:GetBucketLocation", "s3:GetBucketTagging", "s3:PutBucketTagging"
-        ]
+        Action   = ["s3:*"]
         Resource = ["*"]
       },
       {
-        Effect = "Allow"
-        Action = [
-          "lambda:GetFunction", "lambda:CreateFunction", "lambda:UpdateFunctionCode",
-          "lambda:UpdateFunctionConfiguration", "lambda:DeleteFunction",
-          "lambda:AddPermission", "lambda:RemovePermission", "lambda:GetPolicy",
-          "lambda:ListVersionsByFunction", "lambda:PublishVersion", "lambda:TagResource"
-        ]
+        Effect   = "Allow"
+        Action   = ["lambda:*"]
         Resource = ["*"]
       },
       {
@@ -132,11 +122,8 @@ resource "aws_iam_policy" "github_terraform_policy" {
         Resource = ["*"]
       },
       {
-        Effect = "Allow"
-        Action = [
-          "dynamodb:CreateTable", "dynamodb:DeleteTable", "dynamodb:DescribeTable",
-          "dynamodb:UpdateTable", "dynamodb:ListTagsOfResource", "dynamodb:TagResource"
-        ]
+        Effect  = "Allow"
+        Action  = ["dynamodb:*"]
         Resource = ["*"]
       },
       {
@@ -152,7 +139,8 @@ resource "aws_iam_policy" "github_terraform_policy" {
         Effect = "Allow"
         Action = [
           "logs:CreateLogGroup", "logs:DeleteLogGroup", "logs:DescribeLogGroups",
-          "logs:PutRetentionPolicy", "logs:ListTagsLogGroup", "logs:TagLogGroup"
+          "logs:PutRetentionPolicy", "logs:ListTagsLogGroup", "logs:TagLogGroup",
+          "logs:ListTagsForResource"
         ]
         Resource = ["*"]
       },
