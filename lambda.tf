@@ -1,7 +1,8 @@
 resource "aws_lambda_function" "gig_diary_function" {
-  filename      = var.lambda_path
-  function_name = "GigDiaryFunction"
-  role          = aws_iam_role.lambda_role.arn
+  s3_bucket        = aws_s3_bucket.lambda_deploy.bucket
+  s3_key           = "lambda.zip"
+  function_name    = "GigDiaryFunction"
+  role             = aws_iam_role.lambda_role.arn
   logging_config {
     log_format = "JSON"
     log_group  = aws_cloudwatch_log_group.gig_diary_log_group.name
@@ -11,13 +12,11 @@ resource "aws_lambda_function" "gig_diary_function" {
   timeout          = 60
   memory_size      = 512
   package_type     = "Zip"
-  source_code_hash = filebase64sha256(var.lambda_path)
   environment {
-  variables = {
-    CalendarName = var.calendar_name
+    variables = {
+      CALENDAR_NAME = var.calendar_name
+    }
   }
-}
-
 }
 
 resource "aws_lambda_permission" "api_gw" {
