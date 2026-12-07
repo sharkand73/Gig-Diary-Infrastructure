@@ -12,6 +12,12 @@ resource "aws_lambda_function" "gig_diary_function" {
   memory_size      = 512
   package_type     = "Zip"
   source_code_hash = filebase64sha256(var.lambda_path)
+  environment {
+  variables = {
+    CalendarName = var.calendar_name
+  }
+}
+
 }
 
 resource "aws_lambda_permission" "api_gw" {
