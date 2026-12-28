@@ -14,7 +14,7 @@ resource "aws_lambda_function" "gig_diary_function" {
   package_type     = "Zip"
   environment {
     variables = {
-      CALENDAR_NAME = var.calendar_name
+      CalendarName = var.calendar_name
     }
   }
 }
